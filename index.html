@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 手机端适配核心视口设置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>操作系统填空题在线答题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        body {
+            padding: 20px 15px;
+            background-color: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .question-box {
+            display: none;
+        }
+
+        .question-box.active {
+            display: block;
+        }
+
+        .q-num {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .q-content {
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        input {
+            border: 1px solid #999;
+            padding: 5px 6px;
+            min-width: 95px;
+            margin: 2px 3px;
+            max-width: 100%;
+        }
+
+        .btn-group {
+            margin-top: 15px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 110px;
+        }
+
+        #checkBtn {
+            background-color: #409eff;
+            color: #fff;
+        }
+
+        #nextBtn {
+            background-color: #67c23a;
+            color: #fff;
+        }
+
+        .answer-tip {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .right {
+            background-color: #e6f7e6;
+            color: #009933;
+            border: 1px solid #95d895;
+        }
+
+        .error {
+            background-color: #fef0f0;
+            color: #f56c6c;
+            border: 1px solid #f7caca;
+        }
+
+        .page-info {
+            text-align: right;
+            margin-bottom: 18px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 超小手机屏幕优化 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 18px 12px;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+
+            .q-content {
+                font-size: 15px;
+            }
+
+            input {
+                min-width: 75px;
+                padding: 4px 5px;
+            }
+
+            button {
+                padding: 8px 12px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">操作系统第二部分填空题测试</div>
+        <div class="page-info" id="pageInfo">第 1 / 32 题</div>
+
+        <!-- 第1题 -->
+        <div class="question-box active" data-ans='["PCB"]'>
+            <div class="q-num">1</div>
+            <div class="q-content">进程存在的标志是<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第2题 -->
+        <div class="question-box" data-ans='["进程"]'>
+            <div class="q-num">2</div>
+            <div class="q-content">一个程序运行在不同的数据集上就构成了不同的<input class="ans-input">，分别得到不同的结果。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第5题 -->
+        <div class="question-box" data-ans='["程序段","相关数据段","PCB"]'>
+            <div class="q-num">5</div>
+            <div class="q-content">进程的静态实体由<input class="ans-input">、<input class="ans-input">和<input
+                    class="ans-input">三部分组成。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第6题 -->
+        <div class="question-box" data-ans='["激活原语"]'>
+            <div class="q-num">6</div>
+            <div class="q-content">用于进程控制的原语主要有建立原语、撤消原语、挂起原语和<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第9题 -->
+        <div class="question-box" data-ans='["就绪"]'>
+            <div class="q-num">9</div>
+            <div class="q-content">处于等待态的进程，其外围设备工作结束，则它变成<input class="ans-input">态。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第12题 -->
+        <div class="question-box" data-ans='["并发性","异步性"]'>
+            <div class="q-num">12</div>
+            <div class="q-content">进程的特征主要有<input class="ans-input">、<input class="ans-input">、独立性，制约性和结构性。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第18题 -->
+        <div class="question-box" data-ans='["原语"]'>
+            <div class="q-num">18</div>
+            <div class="q-content">操作系统中用于完成一些特定功能的、不可中断的过程称为<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第20题 -->
+        <div class="question-box" data-ans='["就绪队列","等待队列"]'>
+            <div class="q-num">20</div>
+            <div class="q-content">进程有两种基本队列：<input class="ans-input">和<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第25题 -->
+        <div class="question-box" data-ans='["进程切换"]'>
+            <div class="q-num">25</div>
+            <div class="q-content">我们把一个进程让出CPU，由另一个进程占用CPU的过程称为<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第28题 -->
+        <div class="question-box" data-ans='["临界资源进行操作"]'>
+            <div class="q-num">28</div>
+            <div class="q-content">我们把并发过程中与<input class="ans-input">有关的程序段称为临界区。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第42题 -->
+        <div class="question-box" data-ans='["同步","互斥","会出现与时间相关的错误","产生死锁"]'>
+            <div class="q-num">42</div>
+            <div class="q-content">用PV操作是实现<input class="ans-input"> 和<input class="ans-input">的有效工具，但若使用不当则不仅<input
+                    class="ans-input">而且会<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第46题 -->
+        <div class="question-box" data-ans='["竞争资源","进程间推进顺序非法"]'>
+            <div class="q-num">46</div>
+            <div class="q-content">形成死锁的起因是<input class="ans-input">和<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第47题 -->
+        <div class="question-box" data-ans='["银行家算法"]'>
+            <div class="q-num">47</div>
+            <div class="q-content">避免死锁的一个著名的算法是<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第48题 -->
+        <div class="question-box" data-ans='["互斥条件","请求和保持条件","不剥夺条件","循环等待条件"]'>
+            <div class="q-num">48</div>
+            <div class="q-content">死锁产生的四个必要条件是<input class="ans-input">、<input class="ans-input">、<input
+                    class="ans-input">和<input class="ans-input">四种。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第50题 -->
+        <div class="question-box" data-ans='["预防","避免","检测与解除"]'>
+            <div class="q-num">50</div>
+            <div class="q-content">在实际使用中，为了操作系统的安全和可靠，往往采用死锁的<input class="ans-input">、<input class="ans-input">和<input
+                    class="ans-input">的混合策略，这样既可保证整个系统不出现死锁，又可以尽可能地提高资源利用率。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第51题 -->
+        <div class="question-box" data-ans='["是进程中执行运算的最小单位","进程","线程","多个"]'>
+            <div class="q-num">51</div>
+            <div class="q-content">通常，线程的定义是<input class="ans-input">。在现代操作系统中，资源的分配单位是<input
+                    class="ans-input">，而处理机的调度单位是<input class="ans-input">，一个进程可以有<input class="ans-input">线程。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第53题 -->
+        <div class="question-box" data-ans='["并发","共享","虚拟","异步性"]'>
+            <div class="q-num">53</div>
+            <div class="q-content">操作系统的特征主要有<input class="ans-input">、<input class="ans-input">、<input
+                    class="ans-input">、<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第55题 -->
+        <div class="question-box" data-ans='["就绪","执行","阻塞"]'>
+            <div class="q-num">55</div>
+            <div class="q-content">进程的基本状态有<input class="ans-input">、<input class="ans-input">、<input
+                    class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第57题 -->
+        <div class="question-box" data-ans='["原语"]'>
+            <div class="q-num">57</div>
+            <div class="q-content">在操作系统中，不可中断或并发执行的原子操作称为<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第60题 -->
+        <div class="question-box" data-ans='["逻辑页号","内存物理块号"]'>
+            <div class="q-num">60</div>
+            <div class="q-content">分页式存储管理中，页表是用来指出进程的<input class="ans-input">与<input class="ans-input">之间的对应关系。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第69题 -->
+        <div class="question-box" data-ans='["虚拟存储"]'>
+            <div class="q-num">69</div>
+            <div class="q-content">存储管理中常用<input class="ans-input">方式来摆脱主存容量的限制。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第72题 -->
+        <div class="question-box" data-ans='["重定位"]'>
+            <div class="q-num">72</div>
+            <div class="q-content">动态存储分配时，要靠硬件地址变换机构实现<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第73题 -->
+        <div class="question-box" data-ans='["静态","动态"]'>
+            <div class="q-num">73</div>
+            <div class="q-content">固定分区采用<input class="ans-input">重定位方式进行地址转换，可变分区采用<input
+                    class="ans-input">重定位方式进行地址转换。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第74题 -->
+        <div class="question-box" data-ans='["页表","硬件地址变换机构"]'>
+            <div class="q-num">74</div>
+            <div class="q-content">在页式管理中，页式虚地址与内存物理地址的映射是由<input class="ans-input">和<input class="ans-input">完成的。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第75题 -->
+        <div class="question-box" data-ans='["块","页","相等"]'>
+            <div class="q-num">75</div>
+            <div class="q-content">页式存储管理把主存分成大小相等的<input class="ans-input">，把逻辑地址分成<input
+                    class="ans-input">，并且两者的大小必须<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第76题 -->
+        <div class="question-box" data-ans='["内存中","缺页"]'>
+            <div class="q-num">76</div>
+            <div class="q-content">在请求页式管理中，当发现所需的页不在<input class="ans-input">时，产生<input class="ans-input">中断信号。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第79题 -->
+        <div class="question-box" data-ans='["抖动"]'>
+            <div class="q-num">79</div>
+            <div class="q-content">一个好的页面调度算法应该避免和减少<input class="ans-input">现象的发生。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第80题 -->
+        <div class="question-box" data-ans='["页号","物理块号","记录内存页面的分配情况"]'>
+            <div class="q-num">80</div>
+            <div class="q-content">在页式管理中，页表的作用是实现从<input class="ans-input">到<input
+                    class="ans-input">的地址映射，存储页表的作用是<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第81题 -->
+        <div class="question-box" data-ans='["连续的内存","不等","连续"]'>
+            <div class="q-num">81</div>
+            <div class="q-content">段式管理中，以段为单位 ，每段分配一个<input class="ans-input">区域。由于各段长度<input
+                    class="ans-input">，所以这些存储区的大小不一，而且同一进程的各段之间不要求<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第82题 -->
+        <div class="question-box" data-ans='["用户","物理实现"]'>
+            <div class="q-num">82</div>
+            <div class="q-content">在段页式存储管理系统中，面向<input class="ans-input">的地址空间是段式划分，面向<input
+                    class="ans-input">的地址空间是页式划分。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第83题 -->
+        <div class="question-box" data-ans='["段","页"]'>
+            <div class="q-num">83</div>
+            <div class="q-content">段页式存储管理方式对用户作业分成<input class="ans-input">，对主存空间分成<input
+                    class="ans-input">，兼顾了段式和页式的优点。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第89题 -->
+        <div class="question-box" data-ans='["页号","页内偏移地址","32","1024KB"]'>
+            <div class="q-num">89</div>
+            <div class="q-content">分页式存储管理器的逻辑地址分成两部分：<input class="ans-input"> 和 <input
+                    class="ans-input">。其中前者确定了主存的分块个数，后者确定了各块的大小。假定逻辑地址的前一部分为5位，后一部分为10位，则块的个数为<input
+                    class="ans-input">，块的大小为<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第93题 -->
+        <div class="question-box" data-ans='["多次性","对换性","虚拟性"]'>
+            <div class="q-num">93</div>
+            <div class="q-content">虚拟存储器具有的主要特征为<input class="ans-input">、<input class="ans-input"> 和<input
+                    class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第95题 -->
+        <div class="question-box" data-ans='["连续分配","链接分配","索引分配"]'>
+            <div class="q-num">95</div>
+            <div class="q-content">为文件分配外存空间时，常用的分配方法有<input class="ans-input">、<input class="ans-input">、<input
+                    class="ans-input">三类</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第101题 -->
+        <div class="question-box" data-ans='["独占设备","共享设备","虚拟设备"]'>
+            <div class="q-num">101</div>
+            <div class="q-content">按设备的共享属性可将设备分成<input class="ans-input">、<input class="ans-input">和<input
+                    class="ans-input"></div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第103题 -->
+        <div class="question-box" data-ans='["命令接口","程序接口","图形接口"]'>
+            <div class="q-num">103</div>
+            <div class="q-content">操作系统与用户的接口通常分为<input class="ans-input">、<input class="ans-input">和<input
+                    class="ans-input">这三种主要类型。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第105题 -->
+        <div class="question-box" data-ans='["程序I/O方式","中断驱动I/O控制方式","DMA方式（或直接存储器访问I/O控制方式）","I/O通道控制方式"]'>
+            <div class="q-num">105</div>
+            <div class="q-content">I/O设备的控制方式分为<input class="ans-input">、<input class="ans-input">、<input
+                    class="ans-input">和<input class="ans-input">四类。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第107题 -->
+        <div class="question-box" data-ans='["顺序结构","链接结构","索引结构"]'>
+            <div class="q-num">107</div>
+            <div class="q-content">文件的物理结构有：<input class="ans-input"> 、 <input class="ans-input">和<input
+                    class="ans-input"></div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第111题 -->
+        <div class="question-box" data-ans='["前趋图"]'>
+            <div class="q-num">111</div>
+            <div class="q-content"><input class="ans-input">是一个有向无循环图，记为DAG（Directed Acyclic Graph），用于描述进程之间执行的前后关系。
+            </div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第115题 -->
+        <div class="question-box" data-ans='["判定"]'>
+            <div class="q-num">115</div>
+            <div class="q-content">S为死锁的充分条件是当且仅当S状态的资源分配图是不可完全简化的。该充分条件称为死锁<input class="ans-input">定理。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第125题 -->
+        <div class="question-box" data-ans='["碎片"]'>
+            <div class="q-num">125</div>
+            <div class="q-content">内存中很多容量太小、无法被利用的空闲块被称为<input class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第126题 -->
+        <div class="question-box" data-ans='["临界资源","临界区"]'>
+            <div class="q-num">126</div>
+            <div class="q-content">一次仅允许一个进程使用的共享资源称为<input class="ans-input">。每个进程中访问临界资源的那段程序称为<input
+                    class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第127题 -->
+        <div class="question-box" data-ans='["CPU","外设"]'>
+            <div class="q-num">127</div>
+            <div class="q-content">采用通道这种I/O结构的最大优点是可以实现<input class="ans-input">和<input class="ans-input">并行工作。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+
+        <!-- 第130题 -->
+        <div class="question-box" data-ans='["程序方式","中断方式","DMA方式"]'>
+            <div class="q-num">130</div>
+            <div class="q-content">设备I/O方式有如下三种：<input class="ans-input">、<input class="ans-input">、<input
+                    class="ans-input">。</div>
+            <div class="btn-group">
+                <button onclick="checkAnswer(this)">核对答案</button>
+                <button onclick="nextQuestion()">下一题</button>
+            </div>
+            <div class="answer-tip"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const boxes = document.querySelectorAll('.question-box');
+        const total = boxes.length;
+        updatePage();
+
+        function updatePage() {
+            document.getElementById('pageInfo').innerText = `第 ${currentIndex + 1} / ${total} 题`;
+        }
+
+        function checkAnswer(btn) {
+            const parent = btn.closest('.question-box');
+            const inputs = parent.querySelectorAll('.ans-input');
+            const rightAns = JSON.parse(parent.dataset.ans);
+            let userArr = [];
+            inputs.forEach(item => {
+                userArr.push(item.value.trim());
+            });
+            let tip = parent.querySelector('.answer-tip');
+            tip.style.display = 'block';
+            let flag = true;
+            for (let i = 0; i < rightAns.length; i++) {
+                if (userArr[i] !== rightAns[i]) {
+                    flag = false;
+                    break;
+                }
+            }
+            if (flag) {
+                tip.className = 'answer-tip right';
+                tip.innerHTML = `✅ 回答正确！标准答案：${rightAns.join(' 、 ')}`;
+            } else {
+                tip.className = 'answer-tip error';
+                tip.innerHTML = `❌ 答案错误，标准答案：${rightAns.join(' 、 ')}`;
+            }
+        }
+
+        function nextQuestion() {
+            boxes[currentIndex].classList.remove('active');
+            currentIndex++;
+            if (currentIndex >= total) {
+                alert('所有题目已完成！');
+                currentIndex = total - 1;
+            }
+            boxes[currentIndex].classList.add('active');
+            updatePage();
+        }
+    </script>
+</body>
+
+</html>
